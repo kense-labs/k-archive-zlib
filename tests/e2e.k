@@ -9,5 +9,7 @@ fn main() { let large = "\x78\x9c\xed\xc4\x47\x01\x00\x00\x08\x04\xa0\xac\xe7\xe
     assert(archive_zlib::unpack_stream("\x78\x9c\x03\x00\x00\x00\x00\x01", 0, keep) == 0);
     assert(archive_zlib::zlib_diagnostic(archive_zlib::unpack_stream("\x78\x9c\x03\x00\x00\x00\x00\x02", 0, keep)) == "checksum mismatch");
     assert(archive_zlib::unpack_stream("\x78\x20\0\0\0\0\0\0", 0, keep) == 2 && keep[..] == "ok");
+    assert(archive_zlib::unpack_stream("\x78\x01\x01\x03\x00\xfc\xffabc\x02\x4d\x01\x27", 10, keep) == 0 && keep[..] == "okabc");
+    assert(archive_zlib::unpack_stream("\x78\x9c\x0d\xc0\x81\x08\x00\x00\x00\x00\x20\x7f\xeb\x7f\x00\x00\x00\x01", 100, keep) == 3);
     print("E2E OK");
 }
