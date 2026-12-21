@@ -1,14 +1,19 @@
 namespace archive_zlib;
 import std;
 import .internal.archive_deflate;
-fn zlib_diagnostic(rc: i64) -> const u8[:] {
+inline fn zlib_diagnostic(rc: i64) -> const u8[:] {
     let desc = ["ok", "invalid header", "dictionary unsupported", "invalid DEFLATE", "output limit", "checksum mismatch", "invalid path"];
     if rc < 0 || rc >= desc.len { return "unknown"; } return desc[rc];
 }
-fn adler(data: const u8[:]) -> i64 {
-    var a = 1; var b = 0;
-    for v in data { a = (a + v) % 65521; b = (a + b) % 65521; }
-    return b * 65536 + a;
+inline fn adler(s: const u8[:]) -> i64 {
+    var a: i64 = 1; var b: i64 = 0; var pos: i64 = 0; let n = s.len;
+    while pos >= 0 && pos < n {
+        let end = if pos + 5552 < n { pos + 5552 } else { n };
+        while pos >= 0 && pos + 8 <= end && pos + 8 <= n { let v = s[pos..pos + 8]; a += v[0] as i64; b += a; a += v[1] as i64; b += a; a += v[2] as i64; b += a; a += v[3] as i64; b += a; a += v[4] as i64; b += a; a += v[5] as i64; b += a; a += v[6] as i64; b += a; a += v[7] as i64; b += a; pos += 8; }
+        while pos >= 0 && pos < end && pos < n { a += s[pos] as i64; b += a; pos += 1; }
+        a %= 65521; b %= 65521;
+    }
+    return (b << 16) | a;
 }
 fn unpack_stream(s: const u8[:], budget: i64, out: u8[>..]&) -> i64 {
     if s.len < 8 { return 1; }
