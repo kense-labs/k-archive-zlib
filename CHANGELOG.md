@@ -2,6 +2,15 @@
 
 All notable changes to `k-archive-zlib` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `is_zlib`, `pack_stored`, and `pack_fixed` for RFC 1950 zlib stream detection and round-trip encoding.
+- Added E2E and verification model coverage for the new APIs.
+
+### Changed
+- Replaced `split()` in `unpack_named` with a single-pass zero-allocation path validator.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

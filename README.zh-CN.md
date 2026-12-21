@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-单个无预设字典的 zlib 流，校验头部、窗口、原始压缩数据与 Adler-32。内含 Kense 纯 K DEFLATE 模块，压缩数据及输出各至多 64 MiB。具名接口只校验相对路径，不落盘，不支持串接流。
+单个无预设字典的 zlib 流编解码，支持 `unpack_stream`、`unpack_named`、`is_zlib`、`pack_stored` 与 `pack_fixed`，校验头部、窗口、原始压缩数据与 Adler-32。内含 Kense 纯 K DEFLATE 模块，压缩数据及输出各至多 64 MiB。具名接口只校验相对路径，不落盘，不支持串接流。
 
 ## 架构设计
 

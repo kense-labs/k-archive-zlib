@@ -12,4 +12,11 @@ fn main() { let streams = ["\x78\x9c\x03\x00\x00\x00\x00\x01", "\x78\x9c\x4b\x04
         let want = fault == 0 && n <= budget; let expected = if want { str("!", "abcdef"[0..n]) } else { str("!") };
         law(k, want, rc == 0, x[..] == expected[..]); k += 1;
     } } }
+    var zs = str(""); var ds = str("");
+    let ps_rc = archive_zlib::pack_stored("hello zlib!", 64, zs);
+    let us_rc = archive_zlib::unpack_stream(zs, 64, ds);
+    var zf = str(""); var df = str("");
+    let pf_rc = archive_zlib::pack_fixed("hello zlib!", 64, zf);
+    let uf_rc = archive_zlib::unpack_stream(zf, 64, df);
+    law(k, true, ps_rc == 0 && us_rc == 0 && pf_rc == 0 && uf_rc == 0 && archive_zlib::is_zlib(zs) && !archive_zlib::is_zlib("no"), ds[..] == "hello zlib!" && df[..] == "hello zlib!");
 }
