@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `07e1da7f5f31cc85c95a5dbe263bfea8c217d45d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d6c6e9e553b0eefee9969843841bd567e0b60775`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为单个无预设字典的 zlib 流，校验头部、窗口、原始压缩数据与 Adler-32。内含 Kense 纯 K DEFLATE 模块，压缩数据及输出各至多 64 MiB。具名接口只校验相对路径，不落盘，不支持串接流。
-- [独立判据及枚举](model.k) 生成 196 个观察值，期望为真的有 28 个，为假的有 168 个。
+- [独立判据及枚举](model.k) 生成 197 个观察值，期望为真的有 29 个，为假的有 168 个。
 - 输入边界为系统 zlib 生成的 abcdef 长度 0–6 前缀流，预算 0–6，正常、损坏头部、校验和与保留块类型。按原始前缀比对输出并检查失败原值。大块数据和目录边界见端到端。
-- 契约文件 SHA-256 为 `e19954733e77277fdc5766492b2e396fe0c6d71509e69ddd19d88fca6e79401e`。
+- 契约文件 SHA-256 为 `695670482454bd2c25b12206498a8e7055177e9e558785d3e6065ae16af6296d`。
 
 ## 结果
 
 ```text
-states: 391 generated, 196 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=195 Evaluate=195
-VERDICT: PASS
 states: 393 generated, 197 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=196 Evaluate=196
+VERDICT: PASS
+states: 395 generated, 198 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=197 Evaluate=197
 VERDICT: PASS
 ```
 
